@@ -1,82 +1,27 @@
-# Zotero Skills — AI 程式助理的 Zotero CRUD 技能套件
+# Zotero Skills — AI 程式助理的完整 Zotero CRUD 技能套件
 
 [![CI](https://github.com/WenyuChiou/zotero-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/WenyuChiou/zotero-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > [English](README.md)
 
-透過雙 API 架構（本地讀取 + Web 寫入）對 Zotero 文獻庫進行完整管理。相容任何支援技能（skills）或自訂指令的 AI 程式助理。
+透過**雙 API 智慧路由**（Zotero 桌面版 Port `23119` 快速本地讀取 + Zotero Web API 寫入），讓 AI 程式助理安全、完整地搜尋、新增、整理與合併你的 Zotero 文獻庫。
 
-> 📚 屬於 [**agentic AI 學習路線圖**](https://github.com/WenyuChiou/awesome-agentic-ai-zh) 的一環 — 一條 7 階段、精選的 agentic AI 建構路徑，支援多語（zh-TW · zh-CN · English）。本技能收錄於 §13（研究工作流技能）。
-
----
-
-## 概覽
-
-本技能套件讓 AI 程式助理能完整存取你的 Zotero 文獻庫，直接從終端機搜尋、新增、分類、標註、整理文獻。
-
-完整功能列表詳見下方[功能特色](#功能特色)。
+> 屬於 [ai-research-skills](https://github.com/WenyuChiou/ai-research-skills) 生態，並收錄於 [**agentic AI 學習路線圖**](https://github.com/WenyuChiou/awesome-agentic-ai-zh) §13。
 
 ---
 
-## 這個技能能做什麼
+## 快速開始
 
-除了標準 CRUD 之外，這個技能還處理四件 AI agent 常誤判為「做不到」的事：
+**1. 安裝套件與相依環境（需 `Python 3.10+`）：**
 
-- **即使 Zotero MCP 伺服器是唯讀的，寫入仍然可行。** 那個 MCP 伺服器是另外設定的，跟這個技能本身無關；寫入走的是共用 client 自己的 Web API 金鑰，依序從環境變數、`~/.claude/.env`、`config.json` 解析。要檢查金鑰設定在哪，呼叫 `credentials_status()`（只回傳布林值與來源標籤，絕不回傳金鑰本身），不要自己打開這些檔案。
-- **合併重複項目**，即使 Web API 沒有合併端點：`ZoteroDualClient.merge_duplicates()` 重現桌面版合併的核心步驟（搬移所有子項目、聯集集合／標籤／關聯、加上 `dc:replaces` 關聯，最後把重複項目移到垃圾桶，可用 `restore_item()` 復原）。
-- **可靠地附加 PDF**，即使路徑很長又含空白（Windows 常見情況），這會讓 pyzotero 的 `attachment_simple` 靜默失敗。`ZoteroDualClient.attach_pdf()` 會先複製成短而安全的檔名（並加上 `zot_` 前綴），失敗時會把 pyzotero 回傳的「失敗上傳項目」整個拋出來（pyzotero 本身不會給更深的伺服器原因），不會悄悄吞掉。
-- **引導尋找遺失的 PDF**，而不是直接假設只能手動下載：先查 Downloads 和 Zotero 的 storage 資料夾，再經你同意後，在你已登入的瀏覽器工作階段中用瀏覽器 MCP 找。
+```bash
+pip install pyzotero
+claude plugin marketplace add WenyuChiou/ai-research-skills
+claude plugin install zotero-skills@ai-research-skills --scope user
+```
 
-完整列表見 `skills/zotero-skills/SKILL.md` 的能力對照表，包含每一項各自的限制。
-
----
-
-## 功能特色
-
-### 核心 CRUD 操作
-- **搜尋與探索** — 全文搜尋、標籤篩選、集合瀏覽、近期項目
-- **建立項目** — 新增期刊論文、書籍、研討會論文、報告、論文、網頁，含完整元數據
-- **更新與整理** — 編輯元數據、管理標籤、在集合間移動項目、批次操作
-- **刪除與清理** — 移除項目、筆記、集合；重複偵測
-
-### 智慧 API 路由
-- **雙 API 架構** — 讀取走快速本地 API（port 23119），寫入走 Zotero Web API
-- **自動健康檢查與降級** — 偵測 Zotero 桌面版狀態；無縫切換至純 Web 模式
-- **內建速率限制** — `safe_api_call()` 包裝器防止超出 API 配額
-
-### 筆記與標註
-- **子筆記** — 為任何文獻項目附加富文字 HTML 筆記
-- **閱讀筆記** — 建立結構化分節閱讀筆記
-- **批次筆記建立** — 程式化為多個項目新增筆記
-
-### 集合管理
-- **建立與整理** — 建構階層式集合結構
-- **批量操作** — 批次在集合間移動／複製項目
-- **集合瀏覽** — 列出並導覽集合樹狀結構
-
-### 整合就緒
-- **框架無關** — 相容 Claude Code、Codex CLI、Gemini CLI、Cursor 或任何 AI 助理
-- **Python 函式庫** — 在任何 Python 專案直接匯入 `zotero_client.py`
-- **JSON 模板** — 預建所有 Zotero 項目類型模板
-
----
-
-## 安裝設定
-
-### 前置需求
-
-- **Python 3.10+**
-- **pyzotero**: `pip install pyzotero`
-
-### API 憑證
-
-1. **API 金鑰** — 至 [https://www.zotero.org/settings/keys](https://www.zotero.org/settings/keys) 產生。只勾選**你需要的最小權限**——會建立／更新／刪除時才勾寫入權限。
-2. **Library ID** — 同一頁面下方「Your userID for use in API calls」
-
-### 設定憑證 — 建議：一個 `.env` 檔
-
-共用 client 讀取憑證的優先序是：**環境變數 → `~/.claude/.env` → `config.json`**。最簡單也最安全的方式是一個檔案——建立 **`~/.claude/.env`**，貼入三行：
+**2. 建立 `~/.claude/.env` 設定憑證**（金鑰於 [zotero.org/settings/keys](https://www.zotero.org/settings/keys) 產生）：
 
 ```bash
 ZOTERO_API_KEY=你的金鑰
@@ -84,160 +29,75 @@ ZOTERO_LIBRARY_ID=你的library_id
 ZOTERO_LIBRARY_TYPE=user
 ```
 
-這樣就好——不用寫程式、全域生效、也沒有東西要提交。（把這三個設成 shell 環境變數也可以。）
-
-> **OS 層級的舊憑證會蓋過 `~/.claude/.env`**。以
-> `credentials_status()` 檢查實際來源；不要 echo API key、貼到對話，
-> 或讓 agent 開啟憑證檔。憑證與持續存取權限的變更由使用者自行審查。
-
-在 repository root（或已解析的 marketplace plugin root）執行以下唯讀診斷，
-只會輸出是否已設定與來源標籤，不含憑證值：
+**3. 安全診斷（不印出金鑰明文，於 repo 或已安裝 plugin 根目錄執行）：**
 
 ```bash
 python -c "from scripts.zotero_client import credentials_status; print(credentials_status())"
 ```
 
-<details>
-<summary><b>舊方式（已棄用）：<code>config.json</code></b></summary>
-
-`config.json` 仍可用，但**已棄用**——執行時會發出 `DeprecationWarning`。它已加入 gitignore，不會被提交。建議改用 `~/.claude/.env`；只有在無法設定環境變數時才用這個：
-
-```bash
-cp config.example.json config.json   # 然後填入你的金鑰與 library id
-```
-
-```json
-{ "zotero_api_key": "YOUR_API_KEY", "zotero_library_id": "YOUR_LIBRARY_ID", "zotero_library_type": "user" }
-```
-
-**切勿提交含有 API 金鑰的檔案。**
-</details>
-
-### 安裝方式
-
-從 [`ai-research-skills` Claude Code marketplace](https://github.com/WenyuChiou/ai-research-skills) 裝：
-
-```bash
-claude plugin marketplace add WenyuChiou/ai-research-skills
-claude plugin install zotero-skills@ai-research-skills
-```
-
-預設安裝到 user scope（這個 OS 使用者帳號全域可用、跨所有 project）。
-要只裝在當下 project 加 `--scope project`。
-
-> **之前用 `cp -r` / `git clone` 裝的？** SKILL.md 為了符合 marketplace
-> 規範已從 root 搬到 `skills/zotero-skills/SKILL.md`，舊的
-> `cp -r zotero-skills/ ~/.claude/skills/zotero-skills/` layout 不會
-> 載入（Claude Code 的 user-skills loader 只掃一層）。請刪掉舊的
-> （`rm -rf ~/.claude/skills/zotero-skills`）改走上面 marketplace 安裝。
+> 憑證讀取優先順序：**環境變數 → `~/.claude/.env` → 已棄用之 `config.json`**。切勿在對話輸出 API key 或提交 `config.json`。
 
 ---
 
-## 非 Claude CLI 使用說明
+## 解鎖 Zotero 唯讀 MCP 做不到的四件事
 
-本技能以 Claude Code 開發，但適用於任何 AI 助理。
-
-| CLI | 如何載入技能 |
+| 能力 | 實際解決的問題 |
 |---|---|
-| **Claude Code** | 放入 `~/.claude/skills/` 或 `.claude/skills/` — 自動載入 |
-| **Codex CLI** | 透過 skills discovery 或任務 context 載入內層 `skills/zotero-skills/SKILL.md`；`-C` / `--cd` 選擇工作目錄，不是 context 檔案 |
-| **Gemini CLI** | 將 `SKILL.md` 加入系統提示或專案上下文 |
-| **Cursor / Windsurf** | 將 `SKILL.md` 加入 `.cursor/rules` 或對應規則檔 |
-| **其他工具** | 將 `SKILL.md` 相關段落貼入系統提示 |
+| **唯讀 MCP 環境下仍可寫入** | Zotero 桌面版開啟時自動走本地高速讀取；新增、改標籤、寫筆記與移動集合則走 `ZoteroDualClient` 的 Web API 金鑰。 |
+| **可復原的重複項目合併** | Web API 本身沒有合併端點：`ZoteroDualClient.merge_duplicates()` 會搬移子項目、聯集標籤與集合、建立 `dc:replaces` 並將重複項目丟入垃圾桶（可用 `restore_item()` 復原）。 |
+| **Windows 長路徑 PDF 穩定附加** | 解決 `pyzotero` 遇空白或長路徑靜默失敗的問題：`ZoteroDualClient.attach_pdf()` 先複製為安全的 `zot_` 短檔名並明確回報上傳錯誤。 |
+| **引導找回遺失 PDF** | 先搜尋 Downloads 與 Zotero storage，必要時經使用者同意再透過已登入的瀏覽器 MCP 協助定位。 |
 
 ---
 
-## 目錄結構
+## 跨 CLI 相容用法
 
-```
-zotero-skills/
-├── .claude-plugin/plugin.json   # Marketplace 資訊清單
-├── config.example.json          # API 憑證模板
-├── config.json                  # 你的憑證（已 gitignore，永不提交）
-├── requirements.txt             # pyzotero 相依
-├── LICENSE                      # MIT
-├── scripts/
-│   ├── zotero_client.py         # ZoteroDualClient + 輔助函式
-│   └── add_literature.py        # 批次匯入腳本模板
-├── skills/zotero-skills/
-│   ├── SKILL.md                 # Agent 操作規則
-│   └── references/              # api-setup、read/create/update/delete-operations、
-│       └── ...                  # error-handling、endpoint-cheatsheet、api-reference、item-types
-├── README.md                    # English
-└── README_zh-TW.md              # 繁體中文
-```
+| 客戶端 | 載入方式 |
+|---|---|
+| **Claude Code** | 建議直接使用上方 `ai-research-skills` marketplace 安裝（舊版整包複製到 `~/.claude/skills/zotero-skills` 的目錄結構已不再被掃描）。 |
+| **Codex CLI** | 透過 skills discovery 或任務 context 載入 `skills/zotero-skills/SKILL.md`（`-C` / `--cd` 僅指定工作目錄，並非載入 context 檔案）。 |
+| **Gemini CLI / Cursor / Windsurf** | 將 `skills/zotero-skills/SKILL.md` 加入系統提示、`.cursor/rules` 或專案規範檔。 |
 
 ---
 
-## 雙 API 架構
+## 程式庫使用範例
 
-Zotero 提供兩個 API 介面，本技能自動路由。
-
-| | 本地 API (`localhost:23119`) | Web API (`api.zotero.org`) |
-|---|---|---|
-| **存取條件** | 需 Zotero 桌面版執行 | 任何環境皆可 |
-| **讀取** | ✅ 快速、支援全文搜尋 | ✅ 標準查詢 |
-| **寫入** | ❌ 不支援（回傳 `501`） | ✅ 完整 CRUD |
-| **速率限制** | 無 | 每 10 秒約 100 次請求（動態；請遵循 `Backoff`/`Retry-After` 標頭） |
-| **驗證方式** | `Zotero-Allowed-Request: true` header | `Zotero-API-Key: <key>` header |
-
-### 健康檢查與自動降級
-
-初始化時，`ZoteroDualClient` 呼叫 `check_local_api()`，向 `localhost:23119` 發送輕量 GET 請求。
-
-- 若 Zotero 桌面版未執行 → 讀取自動降級為 Web API，無需任何設定變更
-- 效能略降（Web 延遲），但所有操作仍正常運作
+請在包含 `scripts/` 的 repo 或 plugin 根目錄執行：
 
 ```python
 from scripts.zotero_client import ZoteroDualClient
 
-dual = ZoteroDualClient()
-# dual.local_available → True 表示桌面版執行中，False 則否
-
-results = dual.search("flood adaptation")            # 優先使用本地 API
-dual.create_note("ITEM_KEY", "Section", "Notes...")  # 一律走 Web API
-```
-
-### 重要注意事項
-
-- 本地 API **不支援寫入操作** — 所有建立、更新、刪除一律透過 Web API
-- 若 Zotero MCP connector 設定 `ZOTERO_LOCAL=true`，其寫入工具將失敗，請改用 `zotero_client.py`
-
----
-
-## 可用函式
-
-來自 `scripts/zotero_client.py`：
-
-| 函式 | 說明 |
-|---|---|
-| `get_client()` | 已設定的 `pyzotero.Zotero` Web API 實例 |
-| `get_collection(name)` | 從 `config.json` 以顯示名稱查找集合金鑰 |
-| `add_note(zot, item_key, content)` | 為文獻項目附加子筆記 |
-| `check_duplicate(zot, title, doi)` | 檢查指定標題或 DOI 的項目是否已存在 |
-| `check_local_api(timeout, library_id)` | 測試 Zotero 桌面版本地 API 是否可達 |
-| `ZoteroDualClient` | 雙 API 包裝器 — 本地讀取、Web 寫入、自動降級 |
-| `safe_api_call(func)` | API 呼叫包裝器，自動處理速率限制退避 |
-
----
-
-## 使用範例
-
-### ZoteroDualClient（建議方式）
-
-請在包含 `scripts/` 的 repository/plugin root 執行。只複製可攜式
-`SKILL.md` 不會包含 shared client。
-
-```python
-from scripts.zotero_client import ZoteroDualClient
 dual = ZoteroDualClient()
 print(f"本地 API 可用: {dual.local_available}")
 
-results = dual.search("flood risk perception")
+results = dual.search("flood risk perception")        # 桌面版有開優先本地搜尋
 dual.create_note("I3P2J58S", "Section 2", "<p>討論 PMT 框架。</p>")
 ```
 
-### 新增期刊論文
+<details>
+<summary>雙 API 路由細節、可用函式與新增／標籤搜尋範例</summary>
+
+### 雙 API 路由
+
+| | 本地 API (`localhost:23119`) | Web API (`api.zotero.org`) |
+|---|---|---|
+| 讀取 | 快速全文搜尋（未開啟時自動降級） | 標準查詢 |
+| 寫入 | 不支援（`501`） | 完整 CRUD（每 10 秒約 100 次請求，內建退避重試） |
+| 驗證 | `Zotero-Allowed-Request: true` | `Zotero-API-Key` header |
+
+### 常用函式（`scripts/zotero_client.py`）
+
+| 名稱 | 說明 |
+|---|---|
+| `ZoteroDualClient` | 自動路由雙 API 客戶端（含 `merge_duplicates` / `attach_pdf`） |
+| `get_client()` | 已驗證的 `pyzotero.Zotero` Web API 實例 |
+| `get_collection(name)` | 依名稱查詢集合 key |
+| `add_note(zot, item_key, content)` | 附加 HTML 子筆記 |
+| `check_duplicate(zot, title, doi)` | 依標題或 DOI 檢查重複文獻 |
+| `check_local_api(timeout, library_id)` | 測試桌面版本地 API 是否可用 |
+| `safe_api_call(func)` | 自動處理 API 速率限制的重試包裝器 |
+
+### 新增期刊論文與依標籤搜尋（`pyzotero`）
 
 ```python
 from pyzotero import zotero
@@ -249,18 +109,27 @@ template["creators"] = [{"creatorType": "author", "firstName": "Jane", "lastName
 template["publicationTitle"] = "Nature Machine Intelligence"
 template["date"] = "2025"
 template["DOI"] = "10.1038/s42256-025-00001-1"
-resp = zot.create_items([template])
-```
+zot.create_items([template])
 
-### 依標籤搜尋
-
-```python
-items = zot.items(tag="machine-learning", limit=25)
-for item in items:
+for item in zot.items(tag="machine-learning", limit=25):
     print(f"{item['data']['title']} — {item['data'].get('date', 'n.d.')}")
 ```
 
+</details>
+
 ---
+
+## 目錄結構
+
+```text
+zotero-skills/
+├── .claude-plugin/plugin.json    # Marketplace 清單（v0.4.0）
+├── scripts/zotero_client.py      # ZoteroDualClient、速率控制與 credentials_status()
+├── scripts/add_literature.py     # 批次匯入範本
+└── skills/zotero-skills/
+    ├── SKILL.md                  # Agent 操作與安全守則
+    └── references/               # CRUD、錯誤處理、端點與項目類型參考
+```
 
 ## 授權
 
