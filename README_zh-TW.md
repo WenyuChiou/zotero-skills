@@ -55,9 +55,9 @@ python -c "from scripts.zotero_client import credentials_status; print(credentia
 | 客戶端 | 載入方式 |
 |---|---|
 | **Claude Code** | 建議直接使用上方 `ai-research-skills` marketplace 安裝（舊版整包複製到 `~/.claude/skills/zotero-skills` 的目錄結構已不再被掃描）。 |
-| **Antigravity** | 將 `skills/zotero-skills/` 與 `scripts/` 一併複製到 `~/.agents/skills/zotero-skills/`（或工作區 `.agents/skills/zotero-skills/`），讓 `scripts/zotero_client.py` 與 `SKILL.md` 同處該目錄；執行 Python 時請在該目錄下執行（或加入 `PYTHONPATH`）。 |
-| **Codex CLI** | 透過 skills discovery 或任務 context 載入 `skills/zotero-skills/SKILL.md`（`-C` / `--cd` 僅指定工作目錄，並非載入 context 檔案）。 |
-| **Gemini CLI / Cursor / Windsurf** | 將整個 `skills/zotero-skills/`（含 `SKILL.md`、`references/`，寫入時另附 `scripts/`）複製到 `.agents/skills/zotero-skills/`，或將 `SKILL.md` 加入系統提示／專案規範。 |
+| **Antigravity** | 執行 `ai-research-skills` 的 `deploy.*`，或將 `skills/zotero-skills/` **連同 repo 根目錄的 `scripts/`** 複製到 `~/.agents/skills/zotero-skills/`（全域）或 `.agents/skills/zotero-skills/`（工作區），讓 `scripts/zotero_client.py` 與 `SKILL.md` 位於同一 skill 根目錄並於該目錄執行 `from scripts.zotero_client import ...`（`credentials_status()`、搜尋與寫入皆須用到）。 |
+| **Codex CLI** | 將 `skills/zotero-skills/` 連同 repo 根目錄 `scripts/` 複製到 `.agents/skills/zotero-skills/`（或 `~/.codex/skills/zotero-skills/`）並於該目錄執行（`-C` / `--cd` 僅指定工作目錄，並非載入 context 檔案）。 |
+| **Gemini CLI / Cursor / Windsurf** | 將整個 `skills/zotero-skills/`（含 `SKILL.md` 與 `references/`）**連同位於外層的 repo 根目錄 `scripts/` 資料夾** 一併複製到 `.agents/skills/zotero-skills/`（或 `~/.gemini/skills/zotero-skills/`），再從該 skill 根目錄執行 `from scripts.zotero_client import ...`。 |
 
 ---
 
