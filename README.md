@@ -55,9 +55,9 @@ python -c "from scripts.zotero_client import credentials_status; print(credentia
 | Client | How to load |
 |---|---|
 | **Claude Code** | Install via `ai-research-skills` marketplace above (legacy `~/.claude/skills/zotero-skills` clones scan only one level deep and should be removed). |
-| **Antigravity** | Copy `skills/zotero-skills/` (and `scripts/` when invoking `ZoteroDualClient` directly) to `~/.agents/skills/zotero-skills/` or workspace `.agents/skills/`. |
+| **Antigravity** | Copy `skills/zotero-skills/` and `scripts/` into `~/.agents/skills/zotero-skills/` (or workspace `.agents/skills/zotero-skills/`) so `scripts/zotero_client.py` is alongside `SKILL.md`; run Python from that directory (or add it to `PYTHONPATH`). |
 | **Codex CLI** | Load `skills/zotero-skills/SKILL.md` via skills discovery or task context (`-C` / `--cd` sets working directory, not a context file). |
-| **Gemini CLI / Cursor / Windsurf** | Add `skills/zotero-skills/SKILL.md` to system prompt, workspace `.agents/skills/`, or project context. |
+| **Gemini CLI / Cursor / Windsurf** | Copy `skills/zotero-skills/` (including `SKILL.md`, `references/`, and `scripts/` for writes) to `.agents/skills/zotero-skills/`, or add `SKILL.md` to system prompt / project context. |
 
 ---
 
