@@ -55,8 +55,9 @@ python -c "from scripts.zotero_client import credentials_status; print(credentia
 | 客戶端 | 載入方式 |
 |---|---|
 | **Claude Code** | 建議直接使用上方 `ai-research-skills` marketplace 安裝（舊版整包複製到 `~/.claude/skills/zotero-skills` 的目錄結構已不再被掃描）。 |
+| **Antigravity** | 將 `skills/zotero-skills/`（若直接呼叫 `ZoteroDualClient` 請連同 `scripts/`）複製到 `~/.agents/skills/zotero-skills/` 或工作區 `.agents/skills/`。 |
 | **Codex CLI** | 透過 skills discovery 或任務 context 載入 `skills/zotero-skills/SKILL.md`（`-C` / `--cd` 僅指定工作目錄，並非載入 context 檔案）。 |
-| **Gemini CLI / Cursor / Windsurf** | 將 `skills/zotero-skills/SKILL.md` 加入系統提示、`.cursor/rules` 或專案規範檔。 |
+| **Gemini CLI / Cursor / Windsurf** | 將 `skills/zotero-skills/SKILL.md` 加入系統提示、工作區 `.agents/skills/` 或專案規範檔。 |
 
 ---
 

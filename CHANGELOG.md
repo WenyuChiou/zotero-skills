@@ -11,10 +11,9 @@ marketplace; see that repo's CHANGELOG for the catalog-side history.
 
 ## [Unreleased]
 
-## [0.4.0] - Unreleased
+## [0.4.0] - 2026-12-18
 
-Prepared 0.4.0 candidate; its tag and GitHub release have not been published.
-The 0.3.x entries below describe earlier untagged versions included here.
+Published `v0.4.0` release (the `0.3.x` entries below describe earlier untagged versions included here).
 
 ### Added
 
