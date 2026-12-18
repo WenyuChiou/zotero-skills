@@ -55,8 +55,9 @@ python -c "from scripts.zotero_client import credentials_status; print(credentia
 | Client | How to load |
 |---|---|
 | **Claude Code** | Install via `ai-research-skills` marketplace above (legacy `~/.claude/skills/zotero-skills` clones scan only one level deep and should be removed). |
-| **Codex CLI** | Load `skills/zotero-skills/SKILL.md` via skills discovery or task context (`-C` / `--cd` sets working directory, not a context file). |
-| **Gemini CLI / Cursor / Windsurf** | Add `skills/zotero-skills/SKILL.md` to system prompt, `.cursor/rules`, or project context. |
+| **Antigravity** | Run `ai-research-skills` `deploy.*`, or copy `skills/zotero-skills/` **together with the repo-root `scripts/` directory** into `~/.agents/skills/zotero-skills/` (global) or `.agents/skills/zotero-skills/` (workspace) so `scripts/zotero_client.py` sits alongside `SKILL.md`; run `from scripts.zotero_client import ...` from that directory (needed for `credentials_status()`, search, and writes). |
+| **Codex CLI** | Copy `skills/zotero-skills/` and repo-root `scripts/` into `.agents/skills/zotero-skills/` (or `~/.codex/skills/zotero-skills/`) and run Python from that directory (`-C` / `--cd` sets working directory, not a context file). |
+| **Gemini CLI / Cursor / Windsurf** | Copy `skills/zotero-skills/` (`SKILL.md`, `references/`) **together with repo-root `scripts/`** into workspace `.agents/skills/zotero-skills/` or global `~/.agents/skills/zotero-skills/` (`~/.gemini/skills/zotero-skills/` for Gemini CLI global installs), then run `from scripts.zotero_client import ...` from that skill root. |
 
 ---
 

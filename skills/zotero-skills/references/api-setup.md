@@ -47,7 +47,14 @@ export ZOTERO_LIBRARY_TYPE="user"
 
 ```python
 import os, sys
-sys.path.insert(0, os.path.expanduser("~/.claude/skills/zotero-skills/scripts"))
+from pathlib import Path
+
+# Run from the zotero-skills repo/installed skill root, OR resolve its scripts/ directory:
+candidates = [Path.cwd() / "scripts", *(p / ".agents/skills/zotero-skills/scripts" for p in (Path.cwd(), *Path.cwd().parents)), *(Path.home() / d for d in (".agents/skills/zotero-skills/scripts", ".codex/skills/zotero-skills/scripts", ".gemini/skills/zotero-skills/scripts", ".claude/skills/zotero-skills/scripts"))]
+for candidate in candidates:
+    if (candidate / "zotero_client.py").is_file():
+        sys.path.insert(0, str(candidate))
+        break
 from zotero_client import get_client, get_collection, add_note, check_duplicate, ZoteroDualClient
 
 # Option A: Web API client (for writes)
