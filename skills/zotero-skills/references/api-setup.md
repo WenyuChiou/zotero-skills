@@ -49,13 +49,9 @@ export ZOTERO_LIBRARY_TYPE="user"
 import os, sys
 from pathlib import Path
 
-# Run from the zotero-skills repo/installed skill root, OR locate its scripts/ directory:
-for candidate in (
-    Path.cwd() / "scripts",
-    Path.cwd() / ".agents/skills/zotero-skills/scripts",
-    Path.home() / ".agents/skills/zotero-skills/scripts",
-    Path.home() / ".claude/skills/zotero-skills/scripts",
-):
+# Run from the zotero-skills repo/installed skill root, OR resolve its scripts/ directory:
+candidates = [Path.cwd() / "scripts", *(p / ".agents/skills/zotero-skills/scripts" for p in (Path.cwd(), *Path.cwd().parents)), *(Path.home() / d for d in (".agents/skills/zotero-skills/scripts", ".codex/skills/zotero-skills/scripts", ".gemini/skills/zotero-skills/scripts", ".claude/skills/zotero-skills/scripts"))]
+for candidate in candidates:
     if (candidate / "zotero_client.py").is_file():
         sys.path.insert(0, str(candidate))
         break
