@@ -34,7 +34,7 @@ ZOTERO_LIBRARY_ID=your_library_id
 ZOTERO_LIBRARY_TYPE=user
 ```
 
-**3. Verify configuration safely:**
+**3. Verify configuration safely** (run from the repo or installed plugin root):
 
 ```bash
 python -c "from scripts.zotero_client import credentials_status; print(credentials_status())"

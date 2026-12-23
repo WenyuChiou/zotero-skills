@@ -34,7 +34,7 @@ ZOTERO_LIBRARY_ID=your_library_id
 ZOTERO_LIBRARY_TYPE=user
 ```
 
-**3. 安全確認設定：**
+**3. 安全確認設定**（於專案或已安裝外掛根目錄執行）：
 
 ```bash
 python -c "from scripts.zotero_client import credentials_status; print(credentials_status())"
