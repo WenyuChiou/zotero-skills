@@ -1,10 +1,8 @@
 <div align="center">
 
-English · [繁體中文版](README_zh-TW.md)
-
-[![CI](https://github.com/WenyuChiou/zotero-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/WenyuChiou/zotero-skills/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
 ![Zotero Skills Dual-API workflow: AI Assistant sends requests through ZoteroDualClient (local read on port 23119, Web API write) to search, create, tag, merge duplicates, and attach PDFs.](docs/images/zotero-skills-cover.svg)
+
+**English** · [繁體中文版](README_zh-TW.md) · Part of [ai-research-skills](https://github.com/WenyuChiou/ai-research-skills)
 
 </div>
 
@@ -12,18 +10,16 @@ English · [繁體中文版](README_zh-TW.md)
 
 **Search, organize, merge duplicates, and attach PDFs in your Zotero library by asking your AI assistant.**
 
-Part of [ai-research-skills](https://github.com/WenyuChiou/ai-research-skills).
+<sub>**Coding & CLI agents**</sub><br>
+<img src="docs/images/chips/chip-claude-code.svg" alt="Claude Code" height="28"> <img src="docs/images/chips/chip-codex.svg" alt="Codex" height="28"> <img src="docs/images/chips/chip-antigravity.svg" alt="Antigravity" height="28"> <img src="docs/images/chips/chip-cursor.svg" alt="Cursor" height="28"> <img src="docs/images/chips/chip-openclaw.svg" alt="OpenClaw" height="28">
 
-**Coding & CLI agents**
-
-<img src="docs/images/chips/chip-claude-code.svg" alt="Claude Code" height="28"> <img src="docs/images/chips/chip-codex.svg" alt="Codex" height="28"> <img src="docs/images/chips/chip-gemini.svg" alt="Gemini" height="28"> <img src="docs/images/chips/chip-antigravity.svg" alt="Antigravity" height="28"> <img src="docs/images/chips/chip-cursor.svg" alt="Cursor" height="28"> <img src="docs/images/chips/chip-openclaw.svg" alt="OpenClaw" height="28">
-
-**Personal agents**
-
+<sub>**Personal agents**</sub><br>
 <img src="docs/images/chips/chip-claude-duet.svg" alt="Claude Duet" height="28"> <img src="docs/images/chips/chip-muse.svg" alt="Muse" height="28"> <img src="docs/images/chips/chip-grok-bot.svg" alt="Grok Bot" height="28"> <img src="docs/images/chips/chip-dots.svg" alt="dots" height="28">
 
-**Library**
+<sub>**Chat & web apps**</sub><br>
+<img src="docs/images/chips/chip-claude.svg" alt="Claude" height="28"> <img src="docs/images/chips/chip-chatgpt.svg" alt="ChatGPT" height="28"> <img src="docs/images/chips/chip-gemini.svg" alt="Gemini" height="28">
 
+<sub>**Library**</sub><br>
 <img src="docs/images/chips/chip-zotero.svg" alt="Zotero" height="28">
 
 ## Quick start

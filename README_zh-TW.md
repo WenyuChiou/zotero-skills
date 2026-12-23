@@ -1,10 +1,8 @@
 <div align="center">
 
-[English](README.md) · 繁體中文版
-
-[![CI](https://github.com/WenyuChiou/zotero-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/WenyuChiou/zotero-skills/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
 ![Zotero Skills 雙 API 流程：AI 助手透過 ZoteroDualClient（本機 23119 讀取、Web API 寫入）完成檢索、建檔、標籤整理、合併重複與附加 PDF。](docs/images/zotero-skills-cover.svg)
+
+[English](README.md) · **繁體中文版** · 隸屬 [ai-research-skills](https://github.com/WenyuChiou/ai-research-skills)
 
 </div>
 
@@ -12,18 +10,16 @@
 
 **用一句話讓 AI 助手幫你搜尋、整理、合併重複並附加 PDF 到 Zotero 文獻庫。**
 
-隸屬 [ai-research-skills](https://github.com/WenyuChiou/ai-research-skills)。
+<sub>**程式與命令列助手**</sub><br>
+<img src="docs/images/chips/chip-claude-code.svg" alt="Claude Code" height="28"> <img src="docs/images/chips/chip-codex.svg" alt="Codex" height="28"> <img src="docs/images/chips/chip-antigravity.svg" alt="Antigravity" height="28"> <img src="docs/images/chips/chip-cursor.svg" alt="Cursor" height="28"> <img src="docs/images/chips/chip-openclaw.svg" alt="OpenClaw" height="28">
 
-**程式與命令列助手**
-
-<img src="docs/images/chips/chip-claude-code.svg" alt="Claude Code" height="28"> <img src="docs/images/chips/chip-codex.svg" alt="Codex" height="28"> <img src="docs/images/chips/chip-gemini.svg" alt="Gemini" height="28"> <img src="docs/images/chips/chip-antigravity.svg" alt="Antigravity" height="28"> <img src="docs/images/chips/chip-cursor.svg" alt="Cursor" height="28"> <img src="docs/images/chips/chip-openclaw.svg" alt="OpenClaw" height="28">
-
-**個人助手**
-
+<sub>**個人助手**</sub><br>
 <img src="docs/images/chips/chip-claude-duet.svg" alt="Claude Duet" height="28"> <img src="docs/images/chips/chip-muse.svg" alt="Muse" height="28"> <img src="docs/images/chips/chip-grok-bot.svg" alt="Grok Bot" height="28"> <img src="docs/images/chips/chip-dots.svg" alt="dots" height="28">
 
-**文獻庫**
+<sub>**網頁對話助手**</sub><br>
+<img src="docs/images/chips/chip-claude.svg" alt="Claude" height="28"> <img src="docs/images/chips/chip-chatgpt.svg" alt="ChatGPT" height="28"> <img src="docs/images/chips/chip-gemini.svg" alt="Gemini" height="28">
 
+<sub>**文獻庫**</sub><br>
 <img src="docs/images/chips/chip-zotero.svg" alt="Zotero" height="28">
 
 ## 快速開始
